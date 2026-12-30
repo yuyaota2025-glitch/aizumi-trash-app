@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aizumi-trash-pwa-v1';
+const CACHE_NAME = 'aizumi-trash-pwa-v2';
 
 const APP_SHELL_FILES = [
   './',

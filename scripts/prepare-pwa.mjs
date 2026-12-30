@@ -59,7 +59,26 @@ if (!html.includes('serviceWorker.register')) {
 
 fs.writeFileSync(indexPath, html, 'utf8');
 
-// 3. Create .nojekyll so GitHub Pages serves _expo/ directory without Jekyll ignoring it
+// 3. Patch root-relative asset URLs inside JS bundles so icon fonts work on GitHub Pages subpaths
+const jsDir = path.join(targetDir, '_expo', 'static', 'js', 'web');
+if (fs.existsSync(jsDir)) {
+  for (const file of fs.readdirSync(jsDir)) {
+    if (!file.endsWith('.js')) continue;
+    const filePath = path.join(jsDir, file);
+    const original = fs.readFileSync(filePath, 'utf8');
+    const patched = original
+      .replaceAll('"/assets/', '"./assets/')
+      .replaceAll("'/assets/", "'./assets/")
+      .replaceAll('"/_expo/', '"./_expo/')
+      .replaceAll("'/_expo/", "'./_expo/");
+    if (patched !== original) {
+      fs.writeFileSync(filePath, patched, 'utf8');
+      console.log(`Patched asset URLs in ${file}`);
+    }
+  }
+}
+
+// 4. Create .nojekyll so GitHub Pages serves _expo/ directory without Jekyll ignoring it
 fs.writeFileSync(path.join(targetDir, '.nojekyll'), '', 'utf8');
 
 console.log(`PWA assets & index.html patched successfully in ${targetDir}`);
