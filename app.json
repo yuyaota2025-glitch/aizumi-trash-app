@@ -1,17 +1,20 @@
 {
   "expo": {
-    "name": "aizumi-trash-app",
+    "name": "藍住ごみ通知",
     "slug": "aizumi-trash-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "aizumitrash",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "jp.aizumi.trashreminder"
     },
     "android": {
+      "package": "jp.aizumi.trashreminder",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1E3A5F",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -19,7 +22,22 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "name": "藍住ごみ通知",
+      "shortName": "藍住ごみ通知",
+      "lang": "ja",
+      "themeColor": "#1E3A5F",
+      "backgroundColor": "#F3F6FA",
+      "display": "standalone"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#1E3A5F"
+        }
+      ]
+    ]
   }
 }
