@@ -31,6 +31,8 @@ jobs:
         run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
 
       - name: Build PWA
+        env:
+          PAGES_BASE_PATH: /aizumi-trash-app
         run: npm run build:pwa
 
       - name: Upload Pages artifact
